@@ -1,53 +1,204 @@
+:root {
+    --background: #111217;
+    --text: #bebec0;
+    --muted: #8d8e94;
+    --heading: #ffffff;
+    --line: #2a2c35;
+    --link: #15c271;
+    --link-hover: #00ff88;
+    --photo-size: 8rem;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
-    background-color: #111217;
-    color: #bebec0;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif
+    margin: 0;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+}
+
+.page {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 5rem 1.5rem;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+    margin: 0;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--heading);
+    line-height: 1.25;
+    text-wrap: balance;
 }
 
 a {
-    color:#15c271;
+    color: var(--link);
     text-decoration: none;
-    transition: 0s color;
+    transition: color 200ms;
 }
 
 a:hover {
-    color:#00ff88;
-    transition-duration:400ms
+    color: var(--link-hover);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--link-hover);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* Intro */
+
+/* Both rows share columns, so the links line up with the photo and name. */
+.intro,
+.links {
+    display: grid;
+    grid-template-columns: var(--photo-size) 1fr;
+    align-items: center;
+    gap: 1.75rem;
+}
+
+.photo {
+    width: var(--photo-size);
+    height: var(--photo-size);
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+/* Zooms in on the face; adjust if the photo changes. */
+.photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: scale(1.7);
+    transform-origin: 52% 22%;
 }
 
 h1 {
+    font-size: clamp(1.75rem, 6vw, 2.5rem);
+    letter-spacing: -0.02em;
+}
+
+.role {
+    margin-top: 0.5rem;
+    font-size: 1.125rem;
+}
+
+.place {
+    color: var(--muted);
+}
+
+.links {
+    margin-top: 1.5rem;
+}
+
+.profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.75rem;
+}
+
+.links a {
+    padding: 0.5rem 0;
+    font-weight: 600;
+}
+
+.links .resume {
     text-align: center;
-    font-size:xxx-large;
-    color:white;
+    border-radius: 6px;
+    background-color: var(--link);
+    color: var(--background);
+    transition: background-color 200ms;
 }
 
-p {
-    color:#bebec0;
-    text-decoration: none;
-    transition: 0s color;
+.links .resume:hover {
+    background-color: var(--link-hover);
 }
 
-p:hover {
-    color:#e0e0e2;
-    transition-duration:500ms;
+.summary {
+    margin-top: 2rem;
+    font-size: 1.125rem;
 }
 
-#content {
-    margin-left: 30%;
-    margin-right: 30%;
+/* Sections */
+
+section {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
 }
 
-#profilepic {
-    border-radius: 50%;
-    height:250px; 
-    width:250px;
+h2 {
+    margin-bottom: 1.25rem;
+    font-size: 1.375rem;
 }
 
-#centerimagediv{
-    text-align:center;
+h3 {
+    font-size: 1rem;
+    line-height: 1.6;
 }
 
-#centerlogodiv{
-    margin-top:10px;
-    text-align:center;
+.entry {
+    display: grid;
+    grid-template-columns: 8.75rem 1fr;
+    gap: 0 1rem;
+}
+
+.entry + .entry {
+    margin-top: 1.5rem;
+}
+
+dl .entry + .entry {
+    margin-top: 0.75rem;
+}
+
+.when,
+dt {
+    color: var(--muted);
+}
+
+@media (max-width: 36rem) {
+    .page {
+        padding: 2.5rem 1.25rem;
+    }
+
+    :root {
+        --photo-size: 6rem;
+    }
+
+    .intro,
+    .links {
+        gap: 1.25rem;
+    }
+
+    .profiles {
+        column-gap: 1.25rem;
+    }
+
+    .entry {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    a,
+    .links .resume {
+        transition: none;
+    }
 }
